@@ -34,7 +34,7 @@ Do not report findings under these criteria:
 
 ## Review Log
 
-Earlier rounds decided these findings:
+Earlier rounds accepted, rejected, or deferred these findings:
 
 <review_log>
 
@@ -42,7 +42,7 @@ Earlier rounds decided these findings:
 
 </review_log>
 
-Raise a rejected finding again only with new evidence. Report each accepted finding that the code still misses.
+Raise a rejected or deferred finding again only with new evidence. Report each accepted finding that the code still misses.
 
 ## Response
 
