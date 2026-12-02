@@ -42,7 +42,7 @@ Earlier rounds accepted, rejected, or deferred these findings:
 
 </review_log>
 
-Raise a rejected or deferred finding again only with new evidence. Report each accepted finding that the code still misses.
+Raise a rejected or deferred finding again only with new evidence. Report each accepted finding that the code still misses. Don't propose a fix/suggestion that breaks a logged constraint.
 
 ## Response
 
