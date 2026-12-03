@@ -6,7 +6,7 @@ compatibility: Requires Git (`git`).
 
 # Smart Commit
 
-Turn the current working-tree changes into a clear, reviewable sequence of checkpoints as conventional Git commits in topological order. Incrementally stage one genuine work slice at a time, then let the user review the handoff and create the commit.
+Turn the current working-tree changes into a clear, reviewable sequence of checkpoints as conventional Git commits in topological order. Incrementally stage one genuine work slice at a time, then present the review handoff, and finally offer to commit the slice on the user's behalf.
 
 ## Workflow
 
@@ -24,11 +24,12 @@ Turn the current working-tree changes into a clear, reviewable sequence of check
    - Summary: what changed and why it was necessary.
    - Deferred: relevant out-of-scope work and the later slice that resolves it. Omit when none.
    - The "Summary" is reviewer context, not the optional commit body. Base it on the staged diff; use remaining changes only to place deferred work in the review line.
-4. Ask the user to review the handoff and create the commit.
-   - Never run `git commit`. The user must create every commit unless explicitly delegated to you.
-   - Stop and wait for the user after presenting the complete handoff.
-   - Expect follow-up edits and feedback before the commit. Whenever those edits affect staged files, always restage the affected changes unless instructed otherwise. Preserve partial-file staging boundaries, review the updated staged diff, and refresh the handoff.
-5. After the user creates the commit, inspect the remaining changes, update dependencies and review-effort estimates, and return to Step 2. Continue until no pending changes remain.
+4. End the handoff with a direct offer to commit the staged slice on the user's behalf.
+   - Include the proposed body or footer in the offer when the commit needs one so that the user approves the complete message.
+   - Stop and wait for the user's answer. Run `git commit` once the user accepts. An acceptance covers only the offered commit unless the user explicitly delegates the remaining ones.
+   - Do not work around a failed commit (e.g., by skipping hooks or signing). Report the failure and wait for the user.
+   - Expect follow-up edits and feedback before the commit. Whenever those edits affect staged files, always restage the affected changes unless instructed otherwise. Preserve partial-file staging boundaries, review the updated staged diff, refresh the handoff, and renew the offer.
+5. Once the slice is committed by you or the user, proceed without prompting: inspect the remaining changes, update dependencies and review-effort estimates, and return to Step 2. Continue until no pending changes remain.
 
 ## Review Effort
 
