@@ -19,16 +19,11 @@ Turn the current working-tree changes into a clear, reviewable sequence of check
    - Include the complete slice, including its tests and documentation when applicable.
    - Use partial-file staging when a file contains changes for more than one slice.
    - Review the staged diff and confirm that it contains the intended slice and no unrelated changes.
-3. Present a concise review handoff:
-   - Commit: conventional title based only on the staged diff.
-   - Summary: what changed and why it was necessary.
-   - Deferred: relevant out-of-scope work and the later slice that resolves it. Omit when none.
-   - The "Summary" is reviewer context, not the optional commit body. Base it on the staged diff; use remaining changes only to place deferred work in the review line.
-4. End the handoff with a direct offer to commit the staged slice on the user's behalf.
-   - Include the proposed body or footer in the offer when the commit needs one so that the user approves the complete message.
-   - Stop and wait for the user's answer. Run `git commit` once the user accepts. An acceptance covers only the offered commit unless the user explicitly delegates the remaining ones.
+3. Fill the [handoff template](./references/handoff-template.md) and present it.
+4. Stop and wait for the user's answer. Run `git commit` once the user accepts.
+   - An acceptance covers only the offered commit unless the user explicitly delegates the remaining ones.
    - Do not work around a failed commit (e.g., by skipping hooks or signing). Report the failure and wait for the user.
-   - Expect follow-up edits and feedback before the commit. Whenever those edits affect staged files, always restage the affected changes unless instructed otherwise. Preserve partial-file staging boundaries, review the updated staged diff, refresh the handoff, and renew the offer.
+   - Expect follow-up edits and feedback before the commit. Whenever those edits affect staged files, always restage the affected changes unless instructed otherwise. Preserve partial-file staging boundaries, review the updated staged diff, and present the refreshed handoff.
 5. Once the slice is committed by you or the user, proceed without prompting: inspect the remaining changes, update dependencies and review-effort estimates, and return to Step 2. Continue until no pending changes remain.
 
 ## Review Effort
@@ -51,38 +46,3 @@ Classify documentation, internal fixes, and dev tooling fixes by the review effo
 - Avoid vague titles such as "update" or "fix stuff".
 - Avoid overly long or unfocused titles.
 - Avoid excessive detail in body bullet points.
-
-## Commit Message Format
-
-```text
-<type>(<scope>)!: <title>
-
-<summary>
-
-<footer>
-```
-
-- Title: lowercase, no period, max 50 characters
-- Scope: optional, feature affected
-- Body: optional if commit is straightforward + self-explanatory
-- Body: must explain _why_ (not just _what_), can be in prose or bullet points (concise and high-level)
-- Body: must disclaim breaking changes if applicable
-- Body: should include issue references if applicable
-- Identifiers: wrap notable identifiers in backticks in the title and body (e.g., functions, types, files, commands, packages, config keys, etc.)
-
-### Allowed Types
-
-| Type     | Description                           |
-| -------- | ------------------------------------- |
-| feat     | New feature                           |
-| fix      | Bug fix                               |
-| chore    | Maintenance (tooling, deps)           |
-| docs     | Documentation changes                 |
-| refactor | Code restructure (no behavior change) |
-| test     | Adding or refactoring tests           |
-| style    | Code formatting (no logic change)     |
-| perf     | Performance improvements              |
-
-## References
-
-[Use the complete commit-message example when the staged slice needs a body or footer.](./references/example.txt)

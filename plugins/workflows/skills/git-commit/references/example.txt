@@ -1,8 +1,0 @@
-feat(auth)!: add JWT login flow
-
-- Implemented JWT token validation logic in `verifyToken`
-- Added documentation for the `TokenValidator` component
-- Removes the old password authentication
-
-Signed-off-by: Example <user@example.com>
-Co-authored-by: Author <author@example.com>
