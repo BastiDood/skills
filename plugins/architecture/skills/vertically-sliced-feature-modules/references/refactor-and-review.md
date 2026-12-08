@@ -28,6 +28,9 @@ Audit the final import graph, not only the directory tree. Reject these conditio
 - A broadly shared module has one real production consumer.
 - A subsystem has no operational entry, or its entry only re-exports implementation leaves.
 - Internal code imports its own entry or module root.
+- A private leaf performs dishonest work or imports a dishonest entry.
+- An entry keeps dishonest work that its caller could own.
+- An entry performs work on import.
 - A package exists only to mirror a feature directory.
 - Tests live outside the narrowest owner of the behavior they protect.
 

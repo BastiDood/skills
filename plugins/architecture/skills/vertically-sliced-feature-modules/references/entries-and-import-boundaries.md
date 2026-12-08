@@ -1,4 +1,4 @@
-# Entries and Import Boundaries
+# Function Entries and Import Boundaries
 
 An entry implements or composes one complete operation for its caller. External consumers import the entry; private files import the exact lower implementation they need.
 
@@ -67,3 +67,41 @@ export async function submitFromPage(input: OrderInput) {
 Routes and runtime entries can acquire resources, provide framework context, and sequence features. They must not absorb reusable business behavior from the capabilities they compose. Framework-owned server routes can retain authorization, request parsing, transaction coordination, and response construction when those responsibilities belong to the transport boundary.
 
 Recognizable filenames such as `index.ts`, `mod.rs`, `__init__.py`, `page.tsx`, and `+page.svelte` help readers locate entries across ecosystems. Judge the boundary by the operation it provides, not by its filename.
+
+## Dishonesty at Entries
+
+Keep the module graph honest. Place dishonest work only at entries.
+
+1. Hoist dishonesty to the topmost entry or framework hook that can own it. That entry acquires resources and injects them into honest feature entries.
+2. Keep dishonesty in a module's own entry only when hoisting is impossible or costs more than it saves. That entry gathers inputs, calls an honest private implementation, and applies effects.
+3. Keep private leaves honest. A private leaf never imports a dishonest entry. Only an entry composes a dishonest child or sibling entry.
+4. Do no work on import. An entry's dishonesty runs only when a caller invokes it.
+
+The following excerpts use illustrative names:
+
+```typescript
+// PREFERRED: the framework hook owns dishonesty. The feature entry is honest.
+// routes/board/+page.server.ts
+export async function load({ params, locals }) {
+	return { tasks: await loadVisibleTasks(locals.database, params.workspaceId) };
+}
+```
+
+```typescript
+// FALLBACK: the feature entry owns the only dishonesty in its module.
+// features/task-board/filter/index.ts
+import { database } from '@/infrastructure/database';
+
+import { selectVisibleTasks } from './select-visible';
+
+export async function loadVisibleTasks(workspaceId: string) {
+	const tasks = await database.tasks.findMany({ workspaceId });
+	return selectVisibleTasks(tasks);
+}
+```
+
+```typescript
+// BAD: a private leaf reaches for a global handle. Dishonesty spreads into the module graph.
+// features/task-board/filter/select-visible.ts
+import { database } from '@/infrastructure/database';
+```
