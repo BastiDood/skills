@@ -131,15 +131,21 @@ Patches live under `patchedDependencies` in the root `package.json`, which maps 
 
 ## Unused
 
-Find unused dependencies by static analysis. Search the project's source, configuration, scripts, and CI files for each declared package name. A package that appears only in manifests and the lockfile is a candidate; a package that appears only in tests or build tooling is misplaced.
+Find unused dependencies by static analysis. A package can serve the project without any project file naming it. Before searching, read the `package.json` of every declared package under `$PACKAGE_DIR`. `$PACKAGE_DIR` is `$MEMBER_DIR/node_modules/$PACKAGE`, or `node_modules/$PACKAGE` at the root when the workspace hoists it.
+
+- `bin` lists the command names that the package installs, which can differ from the package name. A string `bin` installs one command named after the package without its scope. Search for each command name together with the package name.
+- `peerDependencies` and `peerDependenciesMeta` list the peers that a package asks the project to provide. A declared package that fills a peer range of another declared package is used. An optional peer is used when the project uses the feature that needs it.
+- A host can load packages by a name that it builds at runtime from a naming convention, its configuration, or values in the source. A declared package whose name follows such a convention of another declared package needs investigation. It is not an "Unused" candidate.
+
+Search the project's source, configuration, scripts, and CI files for each package name and command name. Search each member's directory to find misplaced declarations. A package that only another member uses belongs to that member. A package that appears only in tests or build tooling belongs in `devDependencies`. Search the whole repository before calling a package unused. A package is a candidate only when it appears only in manifests and the lockfile, fills no peer, and follows no host's naming convention.
 
 ```bash
-# List the project files that mention a package, outside ignored directories such as node_modules.
+# List the project files that mention a package or command name, outside ignored directories such as node_modules.
 # Mutates: nothing.
-rg --files-with-matches --fixed-strings "$PACKAGE"
+rg --files-with-matches --fixed-strings "$NAME"
 ```
 
-Before removing a candidate, read its source under `node_modules/$PACKAGE`. Its `package.json` `bin`, `exports`, and plugin entry points show whether a script, a CLI, or a configuration file loads it without an import.
+Before removing a candidate, read its source under `$PACKAGE_DIR`. Its `exports` and plugin entry points show whether a configuration file loads it without an import.
 
 ## Deprecated
 

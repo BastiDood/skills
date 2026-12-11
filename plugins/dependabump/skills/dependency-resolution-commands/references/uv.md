@@ -151,15 +151,21 @@ To remove a patch, delete its entry from `[tool.uv.sources]` with the file-edit 
 
 ## Unused
 
-Find unused dependencies by static analysis. A distribution's import name can differ from its package name (`PyYAML` imports as `yaml`). Read the installed package under the environment's `site-packages` (its `top_level.txt` or package directory) for the import name, then search the project for it. A package that appears only in manifests and the lockfile is a candidate; a package that appears only in tests or tooling is misplaced.
+Find unused dependencies by static analysis. A distribution's import name can differ from its package name (`PyYAML` imports as `yaml`). A distribution can also serve the project without any project file naming it. Before searching, read the metadata of every declared distribution under the environment's `site-packages`:
+
+- `top_level.txt` or the package directory gives the import name.
+- The `[console_scripts]` group in the `*.dist-info/entry_points.txt` file lists the command names that it installs, which can differ from its name. Search for each command name together with the import name.
+- Any other group in `entry_points.txt` registers the distribution as a plugin that a host loads without an import. A declared distribution that registers a group of another declared distribution needs investigation. It is not an "Unused" candidate.
+
+Search the project's source, configuration, scripts, and CI files for each import name and command name. Search each member's directory to find misplaced declarations. A distribution that only another member uses belongs to that member. A distribution that appears only in tests or tooling is misplaced. Search the whole repository before calling a distribution unused. A distribution is a candidate only when it appears only in manifests and the lockfile and registers no plugin group of another declared distribution.
 
 ```bash
-# List the project files that mention an import name, outside ignored directories such as .venv.
+# List the project files that mention an import or command name, outside ignored directories such as .venv.
 # Mutates: nothing.
-rg --files-with-matches --fixed-strings "$IMPORT_NAME"
+rg --files-with-matches --fixed-strings "$NAME"
 ```
 
-Before removing a candidate, read its source for entry points, plugins, or console scripts that a configuration file or script loads without an import.
+Before removing a candidate, read its source for plugins that a configuration file loads by module path without an import.
 
 ## Deprecated
 

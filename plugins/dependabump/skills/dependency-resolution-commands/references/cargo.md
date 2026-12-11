@@ -126,7 +126,7 @@ Cargo has no diff-based patches; a patched crate is a `[patch]` entry (see "Over
 
 ## Unused
 
-Find unused dependencies by static analysis. Code names a crate with hyphens replaced by underscores (`serde-json` becomes `serde_json`), or by the `package` rename in its manifest entry. Search the workspace for that name. A crate that appears only in `Cargo.toml` and `Cargo.lock` is a candidate; a `[dependencies]` crate that appears only in tests, benches, or examples is misplaced.
+Find unused dependencies by static analysis. Code names a crate with hyphens replaced by underscores (`serde-json` becomes `serde_json`), or by the `package` rename in its manifest entry. Search each member's directory for that name to find misplaced declarations. A crate that only another member uses belongs to that member. A `[dependencies]` crate that appears only in tests, benches, or examples is misplaced. Search the whole workspace before calling a crate unused. A crate is a candidate only when it appears only in `Cargo.toml` and `Cargo.lock`.
 
 ```bash
 # List the workspace files that mention a crate name, outside ignored directories such as target.

@@ -12,7 +12,7 @@ Work read-only: do not copy the repository, change its packages, or write its fi
 
 ## Investigation
 
-1. Confirm usage in everything that the project owns: source imports (static and dynamic), re-exports, configuration files that load plugins by name, package scripts, CI workflows, Dockerfiles, and shell scripts. Exclude dependency directories, build output, vendored code, and generated files. Cite every hit as a repository-relative `path:line`.
+1. Confirm usage in everything that the project owns: source imports (static and dynamic), re-exports, configuration files that load plugins by name, package scripts, CI workflows, Dockerfiles, and shell scripts. Count as uses the command names that the package installs, a peer range of another declared package that it fills, and a name that a host builds at runtime from configuration or source. Exclude dependency directories, build output, vendored code, and generated files. Cite every hit as a repository-relative `path:line`.
 2. For a deprecated or superseded candidate, establish the successor from authoritative sources: the registry deprecation notice, the maintainers' repository or documentation, or a replacement manifest. Confirm that the successor is maintained, supports the runtime that the project declares, and covers each use found in step 1.
 3. Compare the successor's contract with each use: API names, import paths, defaults, error behavior, and runtime constraints. Name any setting that keeps the current behavior.
 4. For a misplaced candidate, determine whether any production code path imports it at runtime or only development tooling uses it.
