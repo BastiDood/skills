@@ -1,0 +1,3 @@
+interface:
+  display_name: 'Bulletproof Functions'
+  short_description: 'Design testable, honest function boundaries.'
