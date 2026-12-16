@@ -12,19 +12,19 @@ The terms below apply to the plugin and skill artwork at these repository-root p
 
 | File                                                                                | Source Artwork      |
 | ----------------------------------------------------------------------------------- | ------------------- |
-| `/plugins/drizzle/icon-light.svg`                                                   | Drizzle ORM (Light) |
-| `/plugins/drizzle/icon-dark.svg`                                                    | Drizzle ORM (Dark)  |
-| `/plugins/python/icon-light.svg`                                                    | Python              |
-| `/plugins/react/icon-light.svg`                                                     | React (Light)       |
-| `/plugins/react/icon-dark.svg`                                                      | React (Dark)        |
+| `/plugins/drizzle/assets/icon.svg`                                                  | Drizzle ORM (Light) |
+| `/plugins/drizzle/com.openai/icon-dark.svg`                                         | Drizzle ORM (Dark)  |
+| `/plugins/python/assets/icon.svg`                                                   | Python              |
+| `/plugins/react/assets/icon.svg`                                                    | React (Light)       |
+| `/plugins/react/com.openai/icon-dark.svg`                                           | React (Dark)        |
 | `/plugins/react/skills/react-best-practices/assets/icon-light.svg`                  | React (Light)       |
 | `/plugins/react/skills/tanstack-react-query-best-practices/assets/icon-light.svg`   | TanStack and React  |
 | `/plugins/react/skills/tanstack-react-table-best-practices/assets/icon-light.svg`   | TanStack and React  |
-| `/plugins/svelte/icon-light.svg`                                                    | Svelte              |
+| `/plugins/svelte/assets/icon.svg`                                                   | Svelte              |
 | `/plugins/svelte/skills/svelte-best-practices/assets/icon-light.svg`                | Svelte              |
 | `/plugins/svelte/skills/tanstack-svelte-query-best-practices/assets/icon-light.svg` | TanStack and Svelte |
 | `/plugins/svelte/skills/tanstack-svelte-table-best-practices/assets/icon-light.svg` | TanStack and Svelte |
-| `/plugins/typescript/icon-light.svg`                                                | TypeScript          |
+| `/plugins/typescript/assets/icon.svg`                                               | TypeScript          |
 | `/plugins/workflows/skills/git-commit/assets/icon-light.svg`                        | Git                 |
 | `/plugins/workflows/skills/github-pull-request/assets/icon-light.svg`               | GitHub (Light)      |
 | `/plugins/workflows/skills/github-pull-request-comments/assets/icon-light.svg`      | GitHub (Light)      |

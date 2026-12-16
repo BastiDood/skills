@@ -1,6 +1,7 @@
 {
-	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "reviews",
+	"displayName": "Reviews",
 	"version": "0.2.2",
 	"description": "Independent, adversarial reviews of completed code changes.",
 	"author": {
@@ -11,15 +12,5 @@
 	"homepage": "https://github.com/BastiDood/skills#reviews",
 	"repository": "https://github.com/BastiDood/skills",
 	"license": "MPL-2.0 AND MIT",
-	"keywords": ["code-review", "performance", "diff-review", "spec-compliance"],
-	"extensions": {
-		"com.openai": {
-			"interface": {
-				"displayName": "Reviews"
-			}
-		},
-		"com.cursor": {
-			"name": "Reviews"
-		}
-	}
+	"keywords": ["code-review", "performance", "diff-review", "spec-compliance"]
 }

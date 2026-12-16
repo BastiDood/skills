@@ -1,6 +1,7 @@
 {
-	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "react",
+	"displayName": "React",
 	"version": "2.1.5",
 	"description": "Opinionated guidance for React components, server state, and data tables.",
 	"author": {
@@ -15,13 +16,9 @@
 	"extensions": {
 		"com.openai": {
 			"interface": {
-				"displayName": "React",
-				"logo": "./icon-light.svg",
-				"logoDark": "./icon-dark.svg"
+				"logo": "./assets/icon.svg",
+				"logoDark": "./com.openai/icon-dark.svg"
 			}
-		},
-		"com.cursor": {
-			"name": "React"
 		}
 	}
 }
