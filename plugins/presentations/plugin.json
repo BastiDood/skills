@@ -2,7 +2,7 @@
 	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "presentations",
 	"displayName": "Presentations",
-	"version": "0.1.14",
+	"version": "0.2.0",
 	"description": "Plan, create, and verify polished presentations using Basti's style.",
 	"author": {
 		"name": "Basti Ortiz",

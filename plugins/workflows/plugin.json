@@ -2,7 +2,7 @@
 	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "workflows",
 	"displayName": "Workflows",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "Common workflows for Git commits and GitHub pull requests.",
 	"author": {
 		"name": "Basti Ortiz",
