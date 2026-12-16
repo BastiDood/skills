@@ -8,6 +8,10 @@
 		"email": "ortiz@bastidood.dev",
 		"url": "https://bastidood.dev/"
 	},
+	"homepage": "https://github.com/BastiDood/skills#typescript",
+	"repository": "https://github.com/BastiDood/skills",
+	"license": "MPL-2.0",
+	"keywords": ["typescript", "zod", "valibot", "better-all", "validation"],
 	"extensions": {
 		"com.openai": {
 			"interface": {

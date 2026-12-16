@@ -8,6 +8,10 @@
 		"email": "ortiz@bastidood.dev",
 		"url": "https://bastidood.dev/"
 	},
+	"homepage": "https://github.com/BastiDood/skills#observability",
+	"repository": "https://github.com/BastiDood/skills",
+	"license": "MPL-2.0",
+	"keywords": ["opentelemetry", "instrumentation", "tracing", "metrics", "logging"],
 	"extensions": {
 		"com.openai": {
 			"interface": {

@@ -8,6 +8,10 @@
 		"email": "ortiz@bastidood.dev",
 		"url": "https://bastidood.dev/"
 	},
+	"homepage": "https://github.com/BastiDood/skills#reviews",
+	"repository": "https://github.com/BastiDood/skills",
+	"license": "MPL-2.0 AND MIT",
+	"keywords": ["code-review", "performance", "diff-review", "spec-compliance"],
 	"extensions": {
 		"com.openai": {
 			"interface": {

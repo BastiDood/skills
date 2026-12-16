@@ -8,6 +8,10 @@
 		"email": "ortiz@bastidood.dev",
 		"url": "https://bastidood.dev/"
 	},
+	"homepage": "https://github.com/BastiDood/skills#svelte",
+	"repository": "https://github.com/BastiDood/skills",
+	"license": "MPL-2.0",
+	"keywords": ["svelte", "runes", "shadcn-svelte", "tanstack-query", "tanstack-table"],
 	"extensions": {
 		"com.openai": {
 			"interface": {

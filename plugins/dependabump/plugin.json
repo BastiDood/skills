@@ -8,6 +8,10 @@
 		"email": "ortiz@bastidood.dev",
 		"url": "https://bastidood.dev/"
 	},
+	"homepage": "https://github.com/BastiDood/skills#dependabump",
+	"repository": "https://github.com/BastiDood/skills",
+	"license": "MPL-2.0",
+	"keywords": ["dependency-management", "upgrades", "deduplication", "lockfiles"],
 	"extensions": {
 		"com.openai": {
 			"interface": {

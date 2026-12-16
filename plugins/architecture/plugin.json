@@ -8,6 +8,10 @@
 		"email": "ortiz@bastidood.dev",
 		"url": "https://bastidood.dev/"
 	},
+	"homepage": "https://github.com/BastiDood/skills#architecture",
+	"repository": "https://github.com/BastiDood/skills",
+	"license": "MPL-2.0",
+	"keywords": ["software-architecture", "vertical-slices", "code-style", "testing"],
 	"extensions": {
 		"com.openai": {
 			"interface": {
