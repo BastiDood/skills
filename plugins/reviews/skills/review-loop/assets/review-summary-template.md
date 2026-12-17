@@ -14,4 +14,4 @@
 
 ## Unverified
 
-<!-- Each failing check. Each behavior in the diff that no check exercised. State what the user must do to verify it. -->
+<!-- Each failed or unavailable check, including missing review criteria or skills. Each behavior in the diff that no check exercised. State what the user must do to verify it. -->

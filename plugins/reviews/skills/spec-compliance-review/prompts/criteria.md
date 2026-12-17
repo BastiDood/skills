@@ -1,4 +1,4 @@
-Judge the code against the agreed requirements below. Code can match the requirements in isolation yet still break a caller.
+Judge the assignment against these agreed requirements. Code can match the requirements in isolation yet still break a caller.
 
 <requirements>
 
@@ -8,7 +8,7 @@ Judge the code against the agreed requirements below. Code can match the require
 
 1. Trace every caller, importer, and consumer of each symbol in scope.
 2. Explain how the implementation works, end to end.
-3. For each requirement, decide whether the code implements it. For each deviation, name the caller or input that reaches it.
-4. Report each behavior that the requirements do not ask for.
+3. Check each assigned requirement, including missing implementations. Name the caller or input that exposes each deviation.
+4. Flag behavior added beyond the agreed scope, including explicitly excluded features. Absence from this assignment's requirements alone does not prove a behavior was unrequested.
 
-Return the explanation and each requirement as compliant or deviating, even when you flag nothing.
+Return the explanation and a verdict for each assigned requirement even when you flag nothing. Distinguish compliance, deviation, and missing evidence.
