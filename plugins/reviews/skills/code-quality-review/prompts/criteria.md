@@ -2,6 +2,8 @@ Conduct an unusually strict review focused on implementation quality, maintainab
 
 Above all, be **ambitious** about code structure. Do not merely identify local cleanup opportunities. Actively search for "code judo" moves: restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant.
 
+Keep findings and proposed restructurings within the assigned responsibility, agreed MVP, and threat model. Trace dependencies as needed to prove impact. Respect explicit exclusions and deferred work.
+
 ### Core Prompt
 
 Start from this baseline:
@@ -15,6 +17,15 @@ Start from this baseline:
 ### Conventions and Best Practices
 
 Use every agent skill on conventions, best practices, or rules for the relevant languages, frameworks, and libraries, including language-agnostic ones. Report each deviation as a code-quality finding that cites the skill.
+
+Always apply these four skills and their relevant references:
+
+- `Skill(architecture:vertically-sliced-feature-modules)` for module ownership, dependency placement, and public entry points.
+- `Skill(architecture:bulletproof-functions)` for function signatures, caller ergonomics, hidden dependencies, and abstraction levels.
+- `Skill(architecture:code-style)` for interface clarity, state invariants, failure handling, and I/O boundaries.
+- `Skill(architecture:testing-guidelines)` for test quality and missing protection. Review existing tests even when the diff changes none. For each gap, name the project-owned invariant and a realistic defect the suite would miss.
+
+If a required skill is unavailable, identify it and report which checks remain unverified.
 
 ### Non-Negotiable Additional Standards
 
