@@ -70,7 +70,7 @@ Edit the declared range of `$PACKAGE` in the member's `package.json`: raise only
 
 ## Update
 
-Use `--recursive` for the whole workspace, `--filter` for selected members, bare package names to narrow selection, and `--peer` for approved peer updates.
+Use `--recursive` for the whole workspace, `--filter` for selected members, bare package names to narrow selection, and `--peer` for in-scope peer updates.
 
 ```bash
 # Update dependencies within their declared ranges and save the resulting ranges.
