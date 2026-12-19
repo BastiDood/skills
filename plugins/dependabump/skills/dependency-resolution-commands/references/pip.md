@@ -153,9 +153,9 @@ Find unused dependencies by static analysis. A distribution's import name can di
 
 - `top_level.txt` or the package directory gives the import name.
 - The `[console_scripts]` group in the `*.dist-info/entry_points.txt` file lists the command names that it installs, which can differ from its name. Search for each command name together with the import name.
-- Any other group in `entry_points.txt` registers the distribution as a plugin that a host loads without an import. A declared distribution that registers a group of another declared distribution needs investigation. It is not an "Unused" candidate.
+- Check other groups in `entry_points.txt` for plugin registrations. Trace which entry points the configured host discovers and loads.
 
-Search the project's source, configuration, scripts, and CI files for each import name and command name. A distribution that appears only in tests or tooling is misplaced. Search the whole repository before calling a distribution unused. A distribution is a candidate only when it appears only in manifests and the lockfile and registers no plugin group of another declared distribution.
+Search the project's source, configuration, scripts, and CI files for each import name and command name. A distribution that appears only in tests or tooling is misplaced. Search the whole repository before calling a distribution unused.
 
 ```bash
 # List the project files that mention an import or command name, outside ignored directories such as .venv.

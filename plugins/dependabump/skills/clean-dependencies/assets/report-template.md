@@ -2,6 +2,8 @@
 
 {{SCOPE_SUMMARY}}
 
+<!-- Order each section by "Risk", "Impact", then package name. Omit empty sections and comments. Cite decisive evidence in "Rationale". Distinguish proposed, applied, and reverted changes. -->
+
 ## Remove
 
 | Package       | Finding     | Risk     | Impact     | Verdict | Rationale     |
@@ -42,8 +44,8 @@
 
 1. **`{{PACKAGE}}`:** {{QUESTION}} Default: {{BEHAVIOR_PRESERVING_OPTION}}.
 
-## Applied Changes
+## Changes and Verification
 
-1. {{COMMAND_OR_EDIT}}
+1. {{COMMAND_EDIT_OR_DOCUMENTATION_FIX}}
 
 {{CHECK_RESULTS}}

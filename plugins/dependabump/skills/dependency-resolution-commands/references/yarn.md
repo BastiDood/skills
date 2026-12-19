@@ -138,10 +138,10 @@ Patches live in `.yarn/patches/` (the `patchFolder` setting). A `patch:` range r
 Find unused dependencies by static analysis. A package can serve the project without any project file naming it. Before searching, read the manifest of every declared package at its locked version with the command below. It works under Plug'n'Play, which keeps packages as archives in the cache.
 
 - `bin` lists the command names that the package installs, which can differ from the package name. A string `bin` installs one command named after the package without its scope. Search for each command name together with the package name.
-- `peerDependencies` and `peerDependenciesMeta` list the peers that a package asks the project to provide. A declared package that fills a peer range of another declared package is used. An optional peer is used when the project uses the feature that needs it.
-- A host can load packages by a name that it builds at runtime from a naming convention, its configuration, or values in the source. A declared package whose name follows such a convention of another declared package needs investigation. It is not an "Unused" candidate.
+- Read `peerDependencies` and `peerDependenciesMeta` for required and optional peer ranges. Trace providers with "Dependents" and the resolution record.
+- Check host naming conventions for plugin names to search alongside literal imports.
 
-Search the project's source, configuration, scripts, and CI files for each package name and command name. Search each member's directory to find misplaced declarations. A package that only another member uses belongs to that member. A package that appears only in tests or build tooling belongs in `devDependencies`. Search the whole repository before calling a package unused. A package is a candidate only when it appears only in manifests and the lockfile, fills no peer, and follows no host's naming convention.
+Search source, configuration, scripts, tasks, and CI across members. Record which member and execution phase each hit belongs to.
 
 ```bash
 # Print the command names, peers, peer metadata, and entry points of one version.
@@ -155,7 +155,7 @@ yarn npm info "$PACKAGE@$VERSION" --fields bin,peerDependencies,peerDependencies
 rg --files-with-matches --fixed-strings "$NAME"
 ```
 
-Before removing a candidate, read its `exports` and plugin entry points from the same output. They show whether a configuration file loads it without an import.
+Trace configured loads through the resolved host's source and the candidate's entry points.
 
 ## Deprecated
 
