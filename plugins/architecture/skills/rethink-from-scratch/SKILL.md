@@ -1,6 +1,6 @@
 ---
 name: rethink-from-scratch
-description: Use when asked to fundamentally/radically/structurally rethink a proposal, approach, solution, or architecture "from scratch" (first principles), unencumbered by backwards-compatibility or otherwise artificial constraints.
+description: Use when asked to fundamentally/radically/structurally "rethink" a proposal, approach, solution, or architecture "from scratch" (first principles), unencumbered by backwards-compatibility or otherwise artificial constraints.
 ---
 
 # Rethink from Scratch
