@@ -1,6 +1,6 @@
 # Exhaustive Decisions
 
-Use a `switch` when every member of a closed enum or structured union has distinct behavior. Do not add synthetic `default` branches, `never` annotations, `satisfies never`, or assertion helpers to prove a closed switch exhaustive.
+Use a `switch` when every member of a closed value set or structured union has distinct behavior. Do not add synthetic `default` branches, `never` annotations, `satisfies never`, or assertion helpers to prove a closed switch exhaustive.
 
 ```typescript
 // BAD: Hide Missing Members Behind a Default
