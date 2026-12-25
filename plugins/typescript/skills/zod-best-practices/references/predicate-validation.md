@@ -1,6 +1,6 @@
 # Predicate Validation
 
-Parse, do not validate. A `.refine()` or `.superRefine()` predicate checks a value and then discards what it learned. The output type stays the same, so consumers must trust or repeat the check. Never use either method.
+Parse, don't validate. A `.refine()` or `.superRefine()` predicate checks a value and then discards what it learned. The output type stays the same, so consumers must trust or repeat the check. Never use either method.
 
 Use a built-in constraint when one expresses the rule.
 

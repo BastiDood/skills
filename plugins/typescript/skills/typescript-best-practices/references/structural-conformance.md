@@ -20,7 +20,8 @@ const routes = {
 	projects: '/projects',
 } satisfies Record<string, `/${string}`>;
 
-const usersRoute: '/users' = routes.users;
+const { users: usersRoute } = routes;
+// Inferred: '/users'
 ```
 
 Use a type annotation when the variable itself must have the declared type. Use `satisfies` when the expression's more specific inferred type must remain available to consumers.

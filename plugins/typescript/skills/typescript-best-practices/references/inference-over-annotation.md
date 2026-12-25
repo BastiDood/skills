@@ -4,23 +4,28 @@ Infer locals and returns whenever TypeScript proves the intended contract. Add t
 
 ```typescript
 // BAD: the valued async return is already inferred.
-async function annotatedPort(port: number): Promise<number> {
-	return port;
+async function readAnnotatedPort(path: string): Promise<number> {
+	return Number(await readFile(path, 'utf8'));
 }
 
 // GOOD: infer valued, valueless, sync, and async returns.
 // Keep parameter contracts when context or an initializer cannot supply them.
-async function portValue(port: number) {
-	return port;
+async function readPort(path: string) {
+	return Number(await readFile(path, 'utf8'));
 }
 
-// GOOD: continuing branches establish the local's type before use.
-// A missing initializer alone does not justify an annotation.
-function roleLabel(isOwner: boolean) {
-	let label;
-	if (isOwner) label = 'Owner';
-	else label = 'Member';
-	return label.toUpperCase();
+// GOOD: a binding without an initializer states the type that every branch must assign.
+function describeRole(isOwner: boolean) {
+	let label: string;
+	let color: string;
+	if (isOwner) {
+		label = 'Owner';
+		color = 'gold';
+	} else {
+		label = 'Member';
+		color = 'gray';
+	}
+	return { label, color };
 }
 ```
 
@@ -34,17 +39,10 @@ function fail(message: string): never {
 	throw new Error(message);
 }
 
-// GOOD: assertion signatures need annotations and actual validation.
-// Never annotate unvalidated input as trusted.
-function assertUser(value: unknown): asserts value is User {
-	if (
-		typeof value !== 'object' ||
-		value === null ||
-		!('name' in value) ||
-		typeof value.name !== 'string'
-	) {
-		throw new Error('Invalid user');
-	}
+// GOOD: a parser returns the type that it proved.
+// Do not write `is` or `asserts` signatures. TypeScript does not check that the body proves them.
+function parseUser(value: unknown) {
+	return v.parse(UserSchema, value);
 }
 
 interface Loading {
@@ -99,7 +97,7 @@ const candidates = [
 
 // GOOD: pure conditions share one pass when behavior and narrowing are preserved.
 // Keep stages separate if combining them changes effects or callback index/array inputs.
-const visibleUsers = candidates.filter(user => user.active && user.visible);
+const visibleUsers = candidates.filter(({ active, visible }) => active && visible);
 ```
 
 Check the resulting type: compound or truthiness expressions do not always narrow. Preserve valid zero and empty values.
@@ -111,14 +109,13 @@ The defining module owns its named result contract. Do not derive `ReturnType` o
 ```typescript
 // reports.ts
 
+// Export a contract only when consumers need it. Reuse an existing domain/schema
+// type or an owner-local alias. No return annotation or forwarding wrapper is needed.
+export type Summary = ReturnType<typeof summarize>;
 // Ordinary call results stay inferred in the defining module.
 export function summarize(rows: readonly number[]) {
 	return { count: rows.length, total: rows.reduce((sum, value) => sum + value, 0) };
 }
-
-// Export a contract only when consumers need it. Reuse an existing domain/schema
-// type or an owner-local alias. No return annotation or forwarding wrapper is needed.
-export type Summary = ReturnType<typeof summarize>;
 ```
 
 ```typescript

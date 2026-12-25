@@ -15,7 +15,7 @@ function parseResponse(value: unknown) {
 }
 
 // GOOD: caught values are narrowed before use.
-if (error instanceof Error) logger.error(error.message);
+if (Error.isError(error)) logger.error(error.message);
 ```
 
 Contain `any` and `unknown` inside the boundary that receives them. Return only narrowed or validated values; never let an escape hatch propagate to callers or into domain state and parameters.

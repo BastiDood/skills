@@ -40,7 +40,7 @@ An exhaustive `switch` needs no `default`. TypeScript already treats the end of 
 
 Add a `default` only when the switched type is open, such as `string` or `number`, and the remaining values share one defined behavior.
 
-Use `satisfies Record<Member, Value>` only for static data that has one value for every member of a closed set.
+Use a `switch` to look up one value. Use `satisfies Record<Member, Value>` only when a consumer takes the whole object and it needs one value for every member of a closed set.
 
 ```typescript
 const statusColors = {
