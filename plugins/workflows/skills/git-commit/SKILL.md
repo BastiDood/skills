@@ -1,25 +1,24 @@
 ---
 name: git-commit
-description: Use when committing changes or incrementally organizing the Git staging area into vertically-sliced review checkpoints in topological dependency order, prioritizing lower review effort until all relevant cohesive changes have become atomic conventional commits.
+description: Use when committing changes or incrementally organizing the Git staging area into cohesive conventional commits ordered + optimized for ease of review.
 compatibility: Requires Git (`git`).
 ---
 
 # Smart Commit
 
-Turn the current working-tree changes into a clear, reviewable sequence of checkpoints as conventional Git commits in topological order. Incrementally stage one genuine work slice at a time, then present the review handoff, and finally offer to commit the slice on the user's behalf.
+Stage one independently understandable slice at a time. Isolate easy-to-verify changes first so reviewers can focus on behavior and integration in later diffs.
 
 ## Workflow
 
 1. Inspect all staged and unstaged changes. Identify the cohesive slices of work that belong in separate commits.
-   - Use genuine, independently understandable work slices. Do not split changes into overly granular commits only because they can be separated.
-   - Keep the repository in a consistent state after each proposed commit.
-   - Identify dependencies between slices.
+   - Keep a cohesive change in one commit. Split it only when reviewing the parts separately makes the work easier to understand.
+   - Identify dependencies between slices. Intermediate commits may break the build or fail tests when separating the changes simplifies review. Verify the combined result at the end.
 2. Select the next slice and stage all files and relevant subsets or hunks that belong to it.
-   - Select only from slices whose prerequisites are already committed. Among those ready slices, prefer the lowest review effort; use narrative clarity to break comparable-effort ties.
+   - Prefer the lowest review effort. Use dependencies and narrative clarity to break ties when slices require comparable effort.
    - Include the complete slice, including its tests and documentation when applicable.
    - Use partial-file staging when a file contains changes for more than one slice.
    - Review the staged diff and confirm that it contains the intended slice and no unrelated changes.
-3. Fill the [handoff template](./references/handoff-template.md) and present it.
+3. Strictly comply with the [handoff template](./references/handoff-template.md) and present it with the placeholders filled. If the commit temporarily breaks something, flag the failure and identify the change that resolves it under "Deferred".
 4. Stop and wait for the user's answer. Run `git commit` once the user accepts.
    - An acceptance covers only the offered commit unless the user explicitly delegates the remaining ones.
    - Do not work around a failed commit (e.g., by skipping hooks or signing). Report the failure and wait for the user.
@@ -28,21 +27,19 @@ Turn the current working-tree changes into a clear, reviewable sequence of check
 
 ## Review Effort
 
-Use review effort as a tie-breaking heuristic among topologically equal review orders. Estimate each slice's review effort from its behavioral complexity, required context, affected boundaries, and validation burden. Diff size alone does not determine review effort.
+Estimate each slice's review effort from its behavioral complexity, required context, affected boundaries, and validation burden. Diff size alone does not determine review effort.
 
-Use these few-shot examples, from low to high effort:
+Decompose mixed changes in this order, skipping stages that do not apply.
 
-1. Moved hunks / renamed files
-2. Restructured modules
-3. Net-new functionality without integrations yet
-4. Integration into existing functionality
+1. **Low risk, low complexity.** Isolate formatting, mechanical lint fixes, unchanged hunks moved between files, and preparatory file moves or renames.
+2. **Low risk, medium complexity.** Separate structural refactors that require tracing existing logic, such as moving a large module and splitting it into smaller files without changing behavior.
+3. **Medium risk.** Introduce new functionality in isolation (i.e., with its own tests) before connecting it to existing flows.
+4. **High risk.** Wire the pieces together. Keep changes to interactions between components and their integration tests visible in the same diff.
 
-Classify documentation, internal fixes, and dev tooling fixes by the review effort they require, rather than assigning them fixed levels. A documentation typo or formatter setting usually requires little context while an architectural documentation or a build-pipeline fix may require substantial context. An internal fix confined to one function may be easier to review than a fix that changes interactions across existing functionality.
+Classify documentation, internal fixes, and dev tooling fixes by the review effort they require rather than assigning them fixed levels. A documentation typo or formatter setting usually requires little context while an architectural documentation or a build-pipeline fix may require substantial context. An internal fix confined to one function may be easier to review than a fix that changes interactions across existing functionality.
 
 ## General Guidelines
 
-- Use one commit when all pending changes form one cohesive work slice.
 - Do not add advertisements or promotional footers.
-- Avoid vague titles such as "update" or "fix stuff".
-- Avoid overly long or unfocused titles.
-- Avoid excessive detail in body bullet points.
+- Keep titles focused and specific. Avoid vague titles such as "update" or "fix stuff".
+- Respect the pre-existing commit title conventions and scopes.
