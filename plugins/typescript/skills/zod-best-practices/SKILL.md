@@ -33,5 +33,5 @@ Read the references that apply to the current task before defining or reviewing 
 3. Make validation failure match the boundary and presentation contracts.
    - [Choose the parse API from the failure contract](./references/parse-failure-contracts.md): abort a violated invariant or return an expected validation branch.
    - [Derive expected validation presentation from Zod's error](./references/validation-error-rendering.md) instead of discarding its field information.
-   - [Use `.refine()` for one value and one boolean rule](./references/predicate-validation.md); move multi-field or multi-issue validation to `.check()`.
-   - [Use `.check()` for multi-field relationships with separate actionable issues](./references/cross-field-validation.md) instead of collapsing them into one `.refine()` error.
+   - [Parse (don't validate) a custom rule with a built-in constraint or `.transform()`](./references/predicate-validation.md). Never use `.refine()` or `.superRefine()`.
+   - [Resolve multi-field relationships in one `.transform()`](./references/cross-field-validation.md) that reports each issue at its field.

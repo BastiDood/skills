@@ -1,6 +1,6 @@
 # Cross-Field Validation
 
-Use `.check()` when validation needs multiple issues or relationships among several values. Push each issue directly onto the check context.
+Use one `.transform()` when a rule relates several fields. Push each issue at its field, then return only what consumers need.
 
 ```typescript
 // BAD: Collapse Several Relationship Failures Into One Root Issue
@@ -29,25 +29,28 @@ const AccountChange = z
 		password: z.string().min(12),
 		passwordConfirmation: z.string(),
 	})
-	.check(context => {
-		if (context.value.email !== context.value.emailConfirmation) {
+	.transform((value, context) => {
+		const { email, emailConfirmation, password, passwordConfirmation } = value;
+		if (email !== emailConfirmation) {
 			context.issues.push({
 				code: 'custom',
 				message: 'Emails must match',
 				path: ['emailConfirmation'],
-				input: context.value.emailConfirmation,
+				input: emailConfirmation,
 			});
 		}
 
-		if (context.value.password !== context.value.passwordConfirmation) {
+		if (password !== passwordConfirmation) {
 			context.issues.push({
 				code: 'custom',
 				message: 'Passwords must match',
 				path: ['passwordConfirmation'],
-				input: context.value.passwordConfirmation,
+				input: passwordConfirmation,
 			});
 		}
+
+		return { email, password };
 	});
 ```
 
-Use `.refine()` for one object-level failure with one meaningful error location. Use `.check()` when a form needs several field-specific issues.
+The output drops both confirmation fields because their only purpose ends once they match. Pushing an issue fails the parse, so consumers never receive the returned object when a confirmation is wrong.
