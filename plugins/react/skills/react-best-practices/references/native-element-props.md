@@ -16,12 +16,9 @@ interface ButtonProps extends ComponentPropsWithRef<'button'> {
 	variant?: ButtonVariant;
 }
 
-const enum ButtonVariant {
-	Primary = 'primary',
-	Secondary = 'secondary',
-}
+type ButtonVariant = 'primary' | 'secondary';
 
-function Button({ variant = ButtonVariant.Primary, className, ...props }: ButtonProps) {
+function Button({ variant = 'primary', className, ...props }: ButtonProps) {
 	return <button className={cn(buttonVariants({ variant }), className)} {...props} />;
 }
 ```

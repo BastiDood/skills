@@ -47,17 +47,12 @@ function assertUser(value: unknown): asserts value is User {
 	}
 }
 
-const enum LoadStatus {
-	Loading = 'loading',
-	Loaded = 'loaded',
-}
-
 interface Loading {
-	status: LoadStatus.Loading;
+	status: 'loading';
 }
 
 interface Loaded {
-	status: LoadStatus.Loaded;
+	status: 'loaded';
 	value: string;
 }
 
@@ -65,14 +60,12 @@ type LoadState = Loading | Loaded;
 
 // GOOD: the owner's intentional return contract constrains every branch.
 function createLoadState(value?: string): LoadState {
-	return typeof value === 'undefined'
-		? { status: LoadStatus.Loading }
-		: { status: LoadStatus.Loaded, value };
+	return typeof value === 'undefined' ? { status: 'loading' } : { status: 'loaded', value };
 }
 
 // GOOD: `satisfies` checks this value while retaining its narrower inferred type.
 function createLoadedState(value: string) {
-	return { status: LoadStatus.Loaded, value } satisfies LoadState;
+	return { status: 'loaded', value } satisfies LoadState;
 }
 ```
 

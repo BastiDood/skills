@@ -1,31 +1,23 @@
 # Literal Union Inference
 
-Use a `const enum` when a named closed primitive state set needs to survive beyond one local expression. Do not annotate a string-literal union merely to widen an initial state value.
+Name a closed state set that survives beyond one local expression. Pass that name where an API would otherwise infer only the initial member.
 
 ```typescript
 // BAD: Infer a State Setter From Only Its Initial Member
-const enum RequestStatus {
-	Idle = 'idle',
-	Loading = 'loading',
-	Error = 'error',
-}
+type RequestStatus = 'idle' | 'loading' | 'error';
 
-const [state, setState] = useState(RequestStatus.Idle);
+const [state, setState] = useState('idle' as const);
 
-setState(RequestStatus.Loading);
-// Error: `RequestStatus.Loading` is not assignable to `RequestStatus.Idle`.
+setState('loading');
+// Error: `'loading'` is not assignable to `'idle'`.
 ```
 
 ```typescript
 // GOOD: Declare the Intended State Set at the Inference Boundary
-const enum RequestStatus {
-	Idle = 'idle',
-	Loading = 'loading',
-	Error = 'error',
-}
+type RequestStatus = 'idle' | 'loading' | 'error';
 
-const [state, setState] = useState<RequestStatus>(RequestStatus.Idle);
-setState(RequestStatus.Loading);
+const [state, setState] = useState<RequestStatus>('idle');
+setState('loading');
 ```
 
 The explicit generic is necessary for a state that must represent more members than its initial value.
@@ -41,5 +33,5 @@ Keep an ad-hoc conditional expression unannotated. TypeScript already infers its
 
 ```typescript
 const viewMode = isDetail ? 'detail' : 'list';
-// inferred: "detail" | "list"
+// Inferred: "detail" | "list"
 ```

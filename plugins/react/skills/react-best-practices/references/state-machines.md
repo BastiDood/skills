@@ -3,25 +3,20 @@
 Represent related mutually exclusive state as one discriminated union rather than correlated booleans and nullable values.
 
 ```tsx
-const enum RequestStatus {
-	Idle = 'idle',
-	Loading = 'loading',
-	Success = 'success',
-	Failure = 'failure',
-}
+type RequestStatus = 'idle' | 'loading' | 'success' | 'failure';
 
 interface IdleState {
-	status: RequestStatus.Idle;
+	status: 'idle';
 }
 interface LoadingState {
-	status: RequestStatus.Loading;
+	status: 'loading';
 }
 interface SuccessState<Data> {
-	status: RequestStatus.Success;
+	status: 'success';
 	data: Data;
 }
 interface FailureState {
-	status: RequestStatus.Failure;
+	status: 'failure';
 	error: Error;
 }
 
@@ -38,20 +33,20 @@ function BadRequestView() {
 function GoodRequestView() {
 	// GOOD: the domain type defines valid states.
 	const [request] = useState<RequestState<JobData>>({
-		status: RequestStatus.Idle,
+		status: 'idle',
 	});
 	return <RequestStateView request={request} />;
 }
 
 function RequestStateView({ request }: { request: RequestState<JobData> }) {
 	switch (request.status) {
-		case RequestStatus.Idle:
+		case 'idle':
 			return <IdleNotice />;
-		case RequestStatus.Loading:
+		case 'loading':
 			return <Spinner />;
-		case RequestStatus.Success:
+		case 'success':
 			return <JobDetailInner data={request.data} />;
-		case RequestStatus.Failure:
+		case 'failure':
 			return <ErrorBanner error={request.error} />;
 	}
 }

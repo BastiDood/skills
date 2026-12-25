@@ -20,7 +20,7 @@ interface ExtendedUserRecord extends Identified, Named {
 }
 ```
 
-Use `type` where `interface` cannot express the contract naturally: structured unions, mapped types, conditional types, primitives, and schema-inferred outputs. Use `const enum` for named closed primitive values.
+Use `type` where `interface` cannot express the contract naturally: structured unions, mapped types, conditional types, primitives, and schema-inferred outputs. See [closed value sets](./closed-value-sets.md) for named primitive values.
 
 Do not replace a natural interface with an intersection solely to avoid `extends`.
 

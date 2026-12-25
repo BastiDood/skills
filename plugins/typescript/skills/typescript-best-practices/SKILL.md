@@ -15,7 +15,7 @@ Read the references that apply to the current task before writing or reviewing T
 1. Preserve TypeScript's specific inference whenever it proves the intended contract.
    - [Infer derivable types and impose annotations only where they prove a required contract](./references/inference-over-annotation.md), keeping inferred locals and filter narrowing while the defining module owns named result contracts.
    - [Declare the intended state set at a literal inference boundary](./references/literal-union-inference.md) when an API infers a closed state from one initial literal so later valid members remain assignable.
-   - [Model named durable closed sets of serialized primitive values as `const enum`s](./references/const-enums.md) rather than string-literal unions.
+   - [Choose the form of a named closed set of primitive values](./references/closed-value-sets.md): string-literal unions for self-describing strings, plain `enum`s for opaque numeric codes, and integer constants for bit flags.
    - [Preserve readonly tuple or literal-union inference with `as const`](./references/literal-const-assertions.md) when consumers require it rather than treating the assertion as a default.
    - [Use structural conformance](./references/structural-conformance.md) when a value must satisfy a shape without losing its precise inferred literals instead of widening it with an annotation.
 2. Model domain contracts and closed states precisely.

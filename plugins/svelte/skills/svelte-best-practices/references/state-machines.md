@@ -2,33 +2,28 @@
 
 Model a finite UI flow as one discriminated state machine.
 
-Keep the `const enum` and its state contracts in a TypeScript module. A Svelte component imports the finished finite-state contract instead of asking the component compiler to transform the enum.
+Keep the status union and its state contracts in a TypeScript module. A Svelte component imports the finished finite-state contract.
 
 ```typescript
 // lobby-state.ts
 // GOOD: one discriminant determines every valid state.
-export const enum LobbyStatus {
-	Idle = 0,
-	Joining = 1,
-	Active = 2,
-	Failed = 3,
-}
+export type LobbyStatus = 'idle' | 'joining' | 'active' | 'failed';
 
 interface IdleLobby {
-	status: LobbyStatus.Idle;
+	status: 'idle';
 }
 
 interface JoiningLobby {
-	status: LobbyStatus.Joining;
+	status: 'joining';
 }
 
 interface ActiveLobby {
-	status: LobbyStatus.Active;
+	status: 'active';
 	lobbyId: string;
 }
 
 interface FailedLobby {
-	status: LobbyStatus.Failed;
+	status: 'failed';
 	message: string;
 }
 
@@ -36,13 +31,13 @@ export type LobbyState = IdleLobby | JoiningLobby | ActiveLobby | FailedLobby;
 
 export function getLobbyLabel(state: LobbyState) {
 	switch (state.status) {
-		case LobbyStatus.Idle:
+		case 'idle':
 			return 'Ready to join';
-		case LobbyStatus.Joining:
+		case 'joining':
 			return 'Joining';
-		case LobbyStatus.Active:
+		case 'active':
 			return `Connected to ${state.lobbyId}`;
-		case LobbyStatus.Failed:
+		case 'failed':
 			return state.message;
 	}
 }
@@ -53,8 +48,8 @@ export function getLobbyLabel(state: LobbyState) {
 
 <!-- Lobby.svelte -->
 <script lang="ts">
-	import { LobbyStatus, type LobbyState } from './lobby-state';
+	import type { LobbyState } from './lobby-state';
 
-	let lobby = $state<LobbyState>({ status: LobbyStatus.Idle });
+	let lobby = $state<LobbyState>({ status: 'idle' });
 </script>
 ```

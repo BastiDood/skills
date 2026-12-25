@@ -11,25 +11,20 @@ interface RequestFlags<Data> {
 }
 
 // GOOD: each state has one valid shape.
-const enum RequestStatus {
-	Idle = 'idle',
-	Loading = 'loading',
-	Success = 'success',
-	Failure = 'failure',
-}
+type RequestStatus = 'idle' | 'loading' | 'success' | 'failure';
 
 interface IdleState {
-	status: RequestStatus.Idle;
+	status: 'idle';
 }
 interface LoadingState {
-	status: RequestStatus.Loading;
+	status: 'loading';
 }
 interface SuccessState<Data> {
-	status: RequestStatus.Success;
+	status: 'success';
 	data: Data;
 }
 interface FailureState {
-	status: RequestStatus.Failure;
+	status: 'failure';
 	error: Error;
 }
 

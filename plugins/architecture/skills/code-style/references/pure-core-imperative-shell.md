@@ -9,23 +9,17 @@ async function approve(orderId: string) {
 	if (await paymentGateway.charge(order.total)) await database.markApproved(orderId);
 }
 
-const enum PaymentResult {
-	Approved = 'approved',
-	Declined = 'declined',
-}
+type PaymentResult = 'approved' | 'declined';
 
-const enum Decision {
-	ApproveOrder = 'approve-order',
-	RejectPayment = 'reject-payment',
-}
+type Decision = 'approve-order' | 'reject-payment';
 
 // GOOD: this transition is pure and exhaustive.
 function decideApproval(paymentResult: PaymentResult) {
 	switch (paymentResult) {
-		case PaymentResult.Approved:
-			return Decision.ApproveOrder;
-		case PaymentResult.Declined:
-			return Decision.RejectPayment;
+		case 'approved':
+			return 'approve-order';
+		case 'declined':
+			return 'reject-payment';
 	}
 }
 ```

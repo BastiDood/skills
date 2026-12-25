@@ -3,26 +3,22 @@
 Handle every member of a finite state space. Make a new member a type-checking failure instead of letting it fall through to an unrelated default.
 
 ```typescript
-const enum Status {
-	Active = 'active',
-	Paused = 'paused',
-	Stopped = 'stopped',
-}
+type Status = 'active' | 'paused' | 'stopped';
 
 // BAD: every non-active state inherits gray.
 function statusColorWithFallback(status: Status) {
-	if (status === Status.Active) return 'green';
+	if (status === 'active') return 'green';
 	return 'gray';
 }
 
 // GOOD: each state has an explicit case.
 function statusColor(status: Status) {
 	switch (status) {
-		case Status.Active:
+		case 'active':
 			return 'green';
-		case Status.Paused:
+		case 'paused':
 			return 'yellow';
-		case Status.Stopped:
+		case 'stopped':
 			return 'gray';
 	}
 }
