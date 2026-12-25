@@ -2,7 +2,7 @@
 	"$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
 	"name": "typescript",
 	"displayName": "TypeScript",
-	"version": "0.4.2",
+	"version": "0.4.3",
 	"description": "Opinionated TypeScript guidance for precise contracts, validation, and asynchronous task graphs.",
 	"author": {
 		"name": "Basti Ortiz",
