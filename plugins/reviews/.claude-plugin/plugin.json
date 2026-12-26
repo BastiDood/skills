@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
 	"name": "reviews",
-	"version": "0.4.1",
+	"version": "0.4.2",
 	"dependencies": ["architecture"],
 	"description": "Independent, adversarial reviews of completed code changes.",
 	"author": {
