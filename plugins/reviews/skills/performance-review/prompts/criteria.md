@@ -9,9 +9,9 @@ Skip micro-optimizations off the hot path. A finding without a cost argument is 
 ### Anti-Patterns
 
 - **Complexity:** nested scans or repeated linear lookups where a map or set suffices.
-- **Repeated work:** recomputation in loops or on every render, or the same data parsed, serialized, or copied more than once.
+- **Repeated work:** recomputation in loops or on every render + or the same data parsed, serialized, or copied more than once.
 - **I/O:** one query per item, independent calls awaited in sequence, or unbounded reads that should stream or paginate.
-- **Memory:** unbounded caches and buffers, whole datasets loaded where a stream suffices, or allocation in hot loops.
+- **Memory:** unbounded caches and buffers, whole datasets loaded where a stream suffices, unnecessary array/object allocation, or allocation pressure in hot loops.
 - **Blocking:** synchronous I/O or heavy computation on an event loop or UI thread, or locks held across I/O.
 
 ### Avoided Work
