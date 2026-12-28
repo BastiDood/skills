@@ -5,7 +5,7 @@ description: Use when asked to fundamentally/radically/structurally "rethink" a 
 
 # Rethink from Scratch
 
-The current/proposed architecture reeks of unnecessarily over-engineered complexity. It's time to rethink everything from first principles.
+The current/proposed architecture reeks of unnecessarily over-engineered complexity. Let's shift left and rethink everything from first principles.
 
 Engage in a deep thought exercise of wishful thinking about what the ideal implementation looks like. Pretend that we don't have to care about pre-existing systems, breaking changes, legacy constraints, and backwards compatibility. Focus on the core problem and explore radical solutions that optimize for the perfect design, unencumbered by the baggage of today.
 
